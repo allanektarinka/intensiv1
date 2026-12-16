@@ -502,6 +502,20 @@ details[open] .module__chevron{transform:rotate(180deg)}
 .santa.fly.paused{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.santa{display:none}}
 
+
+/* ═══ САНИ НА ТЕЛЕФОНЕ: летят по экрану, а не по верхушке блока ═══ */
+@media(max-width:760px){
+  .santa{
+    position:fixed;
+    top:10vh;
+    left:0;
+    z-index:120;
+  }
+  .santa img{width:clamp(150px,46vw,250px)}
+  /* блок цен ушёл из кадра — прячем, чтобы не висел замерший */
+  .santa.fly.paused{visibility:hidden}
+}
+
 /* ═══ ЧИП «СКОПИРОВАТЬ» ПОД ТАРИФОМ ═══ */
 .copy-chip{
   display:flex;align-items:center;justify-content:center;gap:7px;
